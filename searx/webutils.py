@@ -188,7 +188,7 @@ def get_static_file_list() -> list[str]:
                 # ignore hidden file
                 continue
             if f.is_file():
-                file_list.append(str(f.relative_to(static_path)))
+                file_list.append(str(f.relative_to(static_path)).replace(os.sep, '/'))
             if f.is_dir():
                 _walk(f)
 
@@ -202,7 +202,7 @@ def get_result_templates(templates_path):
     for directory, _, files in os.walk(templates_path):
         if directory.endswith('result_templates'):
             for filename in files:
-                f = os.path.join(directory[templates_path_length:], filename)
+                f = os.path.join(directory[templates_path_length:], filename).replace(os.sep, '/')
                 result_templates.add(f)
     return result_templates
 
